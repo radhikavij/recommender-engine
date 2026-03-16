@@ -1,6 +1,22 @@
 from datasets import load_dataset
 
-dataset = load_dataset(
-    "McAuley-Lab/Amazon-Reviews-2023", "raw_review_All_Beauty", trust_remote_code=True
-)
-print(dataset["full"][0])
+
+def load_data(save_path: str, dataset_name: str, name: str):
+    dataset = load_dataset(
+        dataset_name, name=name, split="full", trust_remote_code=True
+    )
+
+    df = dataset.to_pandas()
+
+    print(df.head())
+
+    df.to_parquet(save_path)
+
+
+if __name__ == "__main__":
+    load_data(
+        save_path="src/data/amazon_reviews_books.parquet",
+        dataset_name="McAuley-Lab/Amazon-Reviews-2023",
+        name="raw_review_Books",
+    )
+    print("Data loaded successfully")
